@@ -137,7 +137,9 @@ router.post('/', async (req, res, next) => {
       return res.json({ data });
     }
 
-    const exchangeInstance = createExchange(exchange, false);
+    // Alpaca requires API keys even for public market data
+    const needsAuth = exchange === 'alpaca';
+    const exchangeInstance = createExchange(exchange, needsAuth);
 
     await withRetry(() => exchangeInstance.loadMarkets?.() as Promise<unknown>);
 
