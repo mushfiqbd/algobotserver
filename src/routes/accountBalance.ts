@@ -12,6 +12,11 @@ router.post('/', async (req, res, next) => {
 
   try {
     const exchangeInstance = createExchange(exchange, true);
+    
+    if (!exchangeInstance.fetchBalance) {
+      return res.status(400).json({ error: `Exchange ${exchange} does not support balance fetching` });
+    }
+    
     const balance = await exchangeInstance.fetchBalance() as BalanceResponse;
 
     const balances: Array<{ asset: string; free: number; locked: number; total: number }> = [];
