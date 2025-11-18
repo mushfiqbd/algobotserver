@@ -1,0 +1,31 @@
+{
+  "name": "backtest-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "signals:backfill": "tsx scripts/backfill-signals.ts",
+    "export:history": "tsx scripts/export-history.ts"
+  },
+  "dependencies": {
+    "ccxt": "^4.5.18",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "protobufjs": "^7.5.4",
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^4.17.21",
+    "@types/morgan": "^1.9.9",
+    "@types/node": "^22.6.0",
+    "tsx": "^4.16.2",
+    "typescript": "^5.8.3"
+  }
+}
